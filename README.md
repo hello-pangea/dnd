@@ -76,7 +76,7 @@ Alex Reardon has created [a free course on `egghead.io` 🥚](https://egghead.io
 `@hello-pangea/dnd` exists to create beautiful drag and drop for lists that anyone can use - even people who cannot see. For a good overview of the history and motivations of the project you can take a look at these external resources:
 
 - 📖 [Rethinking drag and drop](https://medium.com/@alexandereardon/rethinking-drag-and-drop-d9f5770b4e6b)
-- 🎧 [React podcast: fast, accessible and beautiful drag and drop](https://reactpodcast.simplecast.fm/17)
+- 🎧 [React podcast: fast, accessible and beautiful drag and drop](https://chantastic.fm/episodes/17)
 
 ## Not for everyone ✌️
 

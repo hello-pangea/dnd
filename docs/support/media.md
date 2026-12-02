@@ -30,7 +30,7 @@ This page contains a list of articles, blogs and newsletters that `react-beautif
 
 ## Podcasts
 
-- [React podcast: Fast, Accessible, and Beautiful Drag and Drop with Alex Reardon](https://reactpodcast.simplecast.fm/17)
+- [React podcast: Fast, Accessible, and Beautiful Drag and Drop with Alex Reardon](https://chantastic.fm/episodes/17)
 
 ## Newsletters
 
