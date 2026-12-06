@@ -41,7 +41,7 @@ This has poor performance characteristics at scale as it requires:
 
 For tables with less than 50 rows this should approach be fine!
 
-[See example code here](https://dnd.hellopangea.com/?selectedKind=Tables&selectedStory=with%20dimension%20locking&full=0&addons=1&stories=1&panelRight=0&addonPanel=storybook%2Factions%2Factions-panel)
+[See example code here](https://github.com/hello-pangea/dnd/blob/main/stories/src/table/with-dimension-locking.tsx)
 
 ## Advanced: reparenting
 
@@ -67,8 +67,8 @@ It seems like the only way to get things working is to:
 
 This gets a little complicated - so we created some examples to show you how this technique works:
 
-- [With our cloning API](https://dnd.hellopangea.com/?path=/story/examples-tables--with-clone)
-- [With your own portal](https://dnd.hellopangea.com/?path=/story/examples-tables--with-portal)
+- [With our cloning API](https://github.com/hello-pangea/dnd/blob/main/stories/src/table/with-clone.tsx)
+- [With your own portal](https://github.com/hello-pangea/dnd/blob/main/stories/src/table/with-portal.tsx)
 
 You're welcome!
 
