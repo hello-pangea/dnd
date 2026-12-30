@@ -1,6 +1,5 @@
 import { useRef, MutableRefObject } from 'react';
 import { useMemo, useCallback } from '../../use-memo-one';
-import { memoizeOne } from '../../memoize-one';
 import { invariant } from '../../invariant';
 import type { StyleMarshal } from './style-marshal-types';
 import type { ContextId, DropReason } from '../../types';
@@ -29,16 +28,15 @@ export default function useStyleMarshal(contextId: ContextId, nonce?: string) {
   const alwaysRef = useRef<HTMLStyleElement | null>(null);
   const dynamicRef = useRef<HTMLStyleElement | null>(null);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setDynamicStyle = useCallback(
-    // Using memoizeOne to prevent frequent updates to textContext
-    memoizeOne((proposed: string) => {
-      const el: HTMLStyleElement | null = dynamicRef.current;
-      invariant(el, 'Cannot set dynamic style element if it is not set');
+  const setDynamicStyle = useCallback((proposed: string) => {
+    const el: HTMLStyleElement | null = dynamicRef.current;
+    invariant(el, 'Cannot set dynamic style element if it is not set');
+    // Avoiding unneeded updates to textContent.
+    // Comparing with the element itself as it can be recreated (such as in strict mode)
+    if (el.textContent !== proposed) {
       el.textContent = proposed;
-    }),
-    [],
-  );
+    }
+  }, []);
 
   const setAlwaysStyle = useCallback((proposed: string) => {
     const el: HTMLStyleElement | null = alwaysRef.current;
