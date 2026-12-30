@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import React from 'react';
+import React, { StrictMode } from 'react';
 import type { ReactNode } from 'react';
 import type { ContextId } from '../../../../src/types';
 import useStyleMarshal from '../../../../src/view/use-style-marshal';
@@ -82,6 +82,46 @@ it('should apply the resting dyanmic styles by default', () => {
 
   const active: string = getDynamicStyleFromTag(contextId);
   expect(active).toEqual(getStyles(`${contextId}`).resting);
+
+  unmount();
+});
+
+// Strict mode mounts, unmounts and then remounts effects in development
+// https://github.com/hello-pangea/dnd/issues/711
+it('should apply the resting dynamic styles in strict mode', () => {
+  const contextId: ContextId = '2';
+  const { unmount } = render(
+    <StrictMode>
+      <WithMarshal contextId={contextId}>{getMock()}</WithMarshal>
+    </StrictMode>,
+  );
+
+  expect(getDynamicStyleFromTag(contextId)).toEqual(
+    getStyles(contextId).resting,
+  );
+
+  unmount();
+});
+
+it('should apply the resting dynamic styles when the style tags are recreated', () => {
+  const contextId: ContextId = '2';
+  const { rerender, unmount } = render(
+    <WithMarshal contextId={contextId} nonce="first">
+      {getMock()}
+    </WithMarshal>,
+  );
+  const original: HTMLStyleElement = getDynamicStyleTag(contextId);
+
+  rerender(
+    <WithMarshal contextId={contextId} nonce="second">
+      {getMock()}
+    </WithMarshal>,
+  );
+
+  expect(getDynamicStyleTag(contextId)).not.toBe(original);
+  expect(getDynamicStyleFromTag(contextId)).toEqual(
+    getStyles(contextId).resting,
+  );
 
   unmount();
 });
